@@ -165,7 +165,7 @@ CI(format:check, test:hooks, test:unit, lint, check-types, build)는 로컬에�
 - 코드베이스 전수 감사(중복, 배치, 컨벤션 리스트업): `/audit`(`code-audit` 스킬)
 - 하네스를 다른 저장소에 설치: `plugins/plick-harness/README.md`
 - E2E QA 자동화(배포된 dev 대상, 실패 리플레이, 치유 에이전트): [tests/e2e/README.md](tests/e2e/README.md),
-  판단 근거는 [ADR 0169](docs/adr/0169-e2e-qa-automation.md). dev 배포 뒤와 매일 아침 `E2E` 워크플로우가
-  돌고 PR은 막지 않는다. 깨지면 `node scripts/e2e/bundle.mjs`로 묶음을 만들고 `./scripts/e2e/heal.sh`가
+  판단 근거는 [ADR 0169](docs/adr/0169-e2e-qa-automation.md). 서비스 종료로 정기·배포 후 자동 실행을 제거했다.
+  대상 환경이 가동 중일 때만 수동 실행한다. 깨지면 `node scripts/e2e/bundle.mjs`로 묶음을 만들고 `./scripts/e2e/heal.sh`가
   tests/e2e만 고친다. 시나리오는 `/e2e <mobile|web> <의도>`로 만든다(`tests/e2e/tools/explore.mjs`로 실제
   화면을 확인하고 spec을 쓴다)

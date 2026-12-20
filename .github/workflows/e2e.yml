@@ -1,19 +1,13 @@
 name: E2E
 
 # 배포된 dev를 바깥에서 타는 QA 자동화 (KAN-565). PR을 막지 않는다.
-# 세 가지 계기로 돈다. dev 배포(Deploy 워크플로우, develop)가 끝난 직후, 매일 아침 9시(KST),
-# 그리고 수동 실행. 수동 실행은 대상(dev/prod)을 고를 수 있고 prod는 읽기 전용 스모크만 있다.
+# 서비스 종료로 정기 실행과 배포 후 자동 실행을 제거했다. 필요할 때만 수동 실행한다.
+# 수동 실행은 대상(dev/prod)을 고를 수 있고 prod는 읽기 전용 스모크만 있다.
 #
 # 실패하면 Step Summary에 scripts/e2e/bundle.mjs 요약(실패 스텝, 찾던 요소, 오류)을 붙이고
 # trace·영상·스크린샷을 아티팩트로 올린다. 로컬에서 고칠 때는 아티팩트를 받아
 # `pnpm --filter @plick/e2e exec playwright show-trace <trace.zip>` 으로 연다.
 on:
-  workflow_run:
-    workflows: [Deploy]
-    types: [completed]
-    branches: [develop]
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
       target:
@@ -32,8 +26,6 @@ permissions:
 jobs:
   e2e:
     name: Playwright (${{ github.event.inputs.target || 'dev' }})
-    # 배포가 실패한 뒤에는 돌 이유가 없다. schedule·dispatch는 conclusion이 없어 그대로 통과한다.
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -86,7 +78,6 @@ jobs:
               echo "::error::$u/api/health가 200을 주지 않는다(마지막 $code). 403이면 WAF 쿠키 규칙과 시크릿 값을 확인한다"; exit 1
             fi
           done
-          [ "${{ github.event_name }}" = "workflow_run" ] && sleep 30 || true
 
       - name: Run E2E
         id: run
