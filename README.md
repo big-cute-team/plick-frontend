@@ -95,5 +95,6 @@ pnpm test:unit
 pnpm build
 ```
 
-서비스 종료에 따라 E2E의 정기 실행과 배포 후 자동 실행을 제거했다.
-테스트 코드는 보존했으며, 대상 환경이 가동 중일 때 [수동 실행](tests/e2e/README.md)할 수 있다.
+서비스 종료에 따라 모든 브랜치의 GitHub Actions를 비활성화하고 CI·배포·E2E 워크플로우와
+Dependabot 정기 업데이트 설정을 제거했다. 테스트 코드는 보존했으며, 대상 환경이 가동 중일 때
+[로컬에서 실행](tests/e2e/README.md)할 수 있다.

@@ -1,5 +1,8 @@
 # CLAUDE.md - PLick 프론트엔드
 
+서비스 운영은 종료되었다. 저장소 전체 GitHub Actions를 비활성화하고 CI·배포·E2E 워크플로우와
+Dependabot 정기 업데이트 설정을 제거했다. 아래의 CI·자동 배포 설명은 운영 당시 기록이며, 테스트는 로컬에서 실행한다.
+
 어떤 작업이든 반드시 알아야 할 최소한만 여기 둔다.
 앱 코드 컨벤션은 `apps/CLAUDE.md`에 있고 앱 파일을 열면 자동으로 로드된다.
 제품과 기술 세부는 필요할 때 아래 "더 읽을 것"에서 골라 읽는다.
@@ -164,8 +167,6 @@ CI(format:check, test:hooks, test:unit, lint, check-types, build)는 로컬에�
 - 화면 하나를 티켓과 피그마로 구현: 모바일은 `/screen`, 데스크톱 웹은 `/web-screen`
 - 코드베이스 전수 감사(중복, 배치, 컨벤션 리스트업): `/audit`(`code-audit` 스킬)
 - 하네스를 다른 저장소에 설치: `plugins/plick-harness/README.md`
-- E2E QA 자동화(배포된 dev 대상, 실패 리플레이, 치유 에이전트): [tests/e2e/README.md](tests/e2e/README.md),
-  판단 근거는 [ADR 0169](docs/adr/0169-e2e-qa-automation.md). 서비스 종료로 정기·배포 후 자동 실행을 제거했다.
-  대상 환경이 가동 중일 때만 수동 실행한다. 깨지면 `node scripts/e2e/bundle.mjs`로 묶음을 만들고 `./scripts/e2e/heal.sh`가
-  tests/e2e만 고친다. 시나리오는 `/e2e <mobile|web> <의도>`로 만든다(`tests/e2e/tools/explore.mjs`로 실제
-  화면을 확인하고 spec을 쓴다)
+- E2E 테스트·리플레이 도구: [tests/e2e/README.md](tests/e2e/README.md). 서비스 종료로 GitHub 워크플로우를
+  삭제했으며 대상 환경이 가동 중일 때만 로컬에서 실행한다. 운영 당시 자동화의 판단 근거는
+  [ADR 0169](docs/adr/0169-e2e-qa-automation.md)에 있다.
